@@ -47,6 +47,7 @@ class JobController extends Controller
             'site' => ['nullable', 'string', 'max:50'], // site code
             'company' => ['nullable', 'string', 'max:50', 'prohibits:company_id'], // company code
             'company_id' => ['nullable', 'uuid', 'exists:companies,id', 'prohibits:company'],
+            'status' => ['nullable', Rule::in(['open', 'draft', 'closed'])],
             'type' => ['nullable', Rule::in(['intern', 'contract', 'fulltime'])], // enum DB
             'level_group' => ['nullable', Rule::in(['staff', 'non_staff'])],
             'term' => ['nullable', 'string', 'max:200'],
@@ -137,6 +138,10 @@ class JobController extends Controller
             $baseQuery->where('employment_type', $data['type']);
         }
 
+        if ($isAdminRoute && !empty($data['status'])) {
+            $baseQuery->whereRaw('LOWER(TRIM(status)) = ?', [$data['status']]);
+        }
+
         if (!empty($term)) {
             $baseQuery->search($term);
         }
@@ -189,7 +194,10 @@ class JobController extends Controller
             return view($view, compact('jobs', 'sites'));
         }
 
-        return view($view, compact('jobs'));
+        $sites = Site::query()->orderBy('code')->pluck('name', 'code');
+        $companies = Company::query()->orderBy('code')->pluck('name', 'code');
+
+        return view($view, compact('jobs', 'sites', 'companies'));
     }
 
     private function syncMineproRfrAfterResponse(): void
