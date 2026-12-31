@@ -454,11 +454,11 @@ class JobController extends Controller
             return response()->json([
                 'message' => 'Job updated (openings disinkron dari manpower).',
                 'job' => $job->fresh()->loadMissing('site:id,code,name', 'company:id,code,name'),
-                'redirect' => route('admin.jobs.index'),
+                'redirect' => route('admin.jobs.index', $request->only(['term', 'site', 'company', 'status'])),
             ]);
         }
 
-        return redirect()->route('admin.jobs.index')->with('success', 'Job updated.');
+        return redirect()->route('admin.jobs.index', $request->only(['term', 'site', 'company', 'status']))->with('success', 'Job updated.');
     }
 
     /**

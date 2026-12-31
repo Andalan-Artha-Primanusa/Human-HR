@@ -65,7 +65,7 @@
         eyebrow="Manajemen Lowongan"
         title="Edit Job"
         :description="str_replace(['&amp;amp;', '&amp;'], '&', $job->title) . ' (' . $job->code . ')'">
-        <a href="{{ route('admin.jobs.index') }}" class="ph-action">
+        <a href="{{ route('admin.jobs.index', request()->only(['term', 'site', 'company', 'status'])) }}" class="ph-action">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
           Kembali
         </a>
@@ -82,7 +82,7 @@
 
       {{-- Tarik ulang data dari RFR MinePro --}}
       <div class="rounded-xl bg-white border px-4 py-3 text-sm" style="border-color: {{ $BORD }}">
-        <form method="GET" action="{{ route('admin.jobs.edit', $job) }}" class="mb-3 flex flex-wrap items-end gap-3">
+        <form method="GET" action="{{ route('admin.jobs.edit', ['job' => $job] + request()->only(['term', 'site', 'company', 'status'])) }}" class="mb-3 flex flex-wrap items-end gap-3">
           <div>
             <label class="label">StartDate RFR</label>
             <input type="date" name="rfr_start_date" value="{{ $rfrStartDate ?? now()->startOfMonth()->format('Y-m-d') }}"
@@ -123,7 +123,7 @@
       {{-- FORM utama --}}
       <form id="jobEditForm" class="overflow-hidden bg-white border shadow-sm rounded-2xl"
             style="border-color: {{ $BORD }}"
-            method="POST" action="{{ route('admin.jobs.update', $job) }}" novalidate>
+            method="POST" action="{{ route('admin.jobs.update', ['job' => $job] + request()->only(['term', 'site', 'company', 'status'])) }}" novalidate>
         @csrf @method('PUT')
 
         <div class="p-6 md:p-7 grid gap-4 md:grid-cols-2 bg-white">

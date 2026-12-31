@@ -128,7 +128,7 @@
                         {{-- Title + meta --}}
                         <td class="px-4 py-3">
                           <div class="font-medium text-slate-900">
-                            <a href="{{ route('admin.jobs.edit', $job) }}" class="hover:underline">{{ \App\Models\Job::decodeHtmlEntities($job->getRawOriginal('title')) }}</a>
+                            <a href="{{ route('admin.jobs.edit', ['job' => $job] + request()->only(['term', 'site', 'company', 'status'])) }}" class="hover:underline">{{ \App\Models\Job::decodeHtmlEntities($job->getRawOriginal('title')) }}</a>
                           </div>
                           <div class="mt-0.5 flex flex-wrap gap-1 text-xs text-slate-500">
                             @if($job->employment_type)
@@ -189,7 +189,7 @@
                         <td class="px-4 py-3">
                           <div class="flex justify-end gap-2">
                             <a class="abtn abtn-xs abtn-secondary"
-                               href="{{ route('admin.jobs.edit', $job) }}">
+                               href="{{ route('admin.jobs.edit', ['job' => $job] + request()->only(['term', 'site', 'company', 'status'])) }}">
                               <svg class="w-4 h-4"><use href="#i-edit"/></svg>
                               Edit
                             </a>
