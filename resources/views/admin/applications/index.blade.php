@@ -412,8 +412,10 @@
                             </a>
 
                             {{-- Dropdown pindah stage (pakai key baru) --}}
-                            <form action="{{ route('admin.applications.move', $app) }}" method="POST" class="inline-flex items-center gap-1.5">
+                            <form action="{{ route('admin.applications.move', $app) }}" method="POST" class="inline-flex flex-wrap items-center gap-1.5">
                               @csrf
+                              <input type="hidden" name="return_to" value="{{ url()->full() }}">
+                              <input type="hidden" name="stay_on_page" value="0">
                               <select name="to"
                                       class="w-full px-2 py-1.5 text-xs bg-white border shadow-sm rounded-xl border-slate-200 focus:outline-none focus:ring-2"
                                       style="--tw-ring-color: {{ $ACCENT }}">
@@ -425,6 +427,10 @@
                                 <svg class="w-4 h-4"><use href="#i-arrow"/></svg>
                                 Pindah
                               </button>
+                              <label class="inline-flex items-center gap-1 text-[11px] text-slate-600">
+                                <input type="checkbox" name="stay_on_page" value="1" checked class="rounded border-slate-300">
+                                Tetap di sini setelah pindah
+                              </label>
                             </form>
                             <form action="{{ route('admin.applications.disposition', $app) }}" method="POST" data-confirm-title="Konfirmasi diperlukan" data-confirm-message="{{ $notContinued ? 'Kembalikan kandidat menjadi Lanjutkan?' : 'Tandai kandidat sebagai Tidak Dilanjutkan?' }}">
                               @csrf
